@@ -1,0 +1,268 @@
+<main class="project-details-page py-4">
+  @if (tasks$ | async; as tasks) {
+    @if (project$ | async; as project) {
+      <section id="page-actions" class="mb-4">
+        <div class="container-fluid px-4">
+          <div class="d-flex justify-content-between align-items-center">
+            <button
+              routerLink="/projects"
+              class="btn btn-link text-decoration-none fw-semibold p-0"
+            >
+              <i class="fa-solid fa-arrow-left me-2"></i>
+              Back to Projects
+            </button>
+
+            <div class="d-flex gap-3">
+              <button class="btn btn-primary shadow-sm" (click)="openAddTaskModal()">
+                <i class="fa-solid fa-plus me-2"></i>
+                Add Task
+              </button>
+
+              <button class="btn btn-light border shadow-sm">
+                <i class="fa-solid fa-ellipsis"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Overview + Progress -->
+      <section id="project-summary" class="mb-4">
+        <div class="container-fluid px-4">
+          <div class="row g-4">
+            <!-- Overview -->
+            <div class="col-lg-6">
+              <div class="card border rounded-4 shadow-sm p-4">
+                <div class="row align-items-center">
+                  <div class="col-auto">
+                    <div
+                      class="bg-primary-subtle rounded-4 d-flex justify-content-center align-items-center"
+                      style="width: 125px; height: 125px"
+                    >
+                      <i class="fa-regular fa-folder text-primary" style="font-size: 4rem"></i>
+                    </div>
+                  </div>
+
+                  <div class="col">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                      <h2 class="fw-bold mb-0">{{ project.title }}</h2>
+
+                      <i class="fa-regular fa-star fs-3 text-secondary"></i>
+                    </div>
+
+                    <p class="text-secondary mb-4">{{ project.description }}</p>
+
+                    <div class="d-flex align-items-center text-secondary">
+                      <div>
+                        <i class="fa-regular fa-calendar me-2 fs-4"></i>
+                      </div>
+                      <span>Created on {{ project.createdAt }} </span>
+
+                      <div class="px-4">|</div>
+
+                      <div
+                        class="d-flex flex-column justify-content-center align-items-center pe-3"
+                      >
+                        <i class="fa-regular fa-user me-2"></i>
+                        Owner
+                      </div>
+
+                      <div class="d-flex align-items-center flex-column justify-content-center">
+                        <img
+                          src="https://i.pravatar.cc/40"
+                          width="40"
+                          height="40"
+                          class="rounded-circle"
+                        />
+
+                        <span class="fw-semibold"> {{ project.ownerId }} </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Progress -->
+            <div class="col-lg-6">
+              <div class="card border rounded-4 shadow-sm p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                  <h2 class="fw-bold mb-0">Overall Progress</h2>
+
+                  <h1 class="text-success fw-bold display-5">{{ getProjectProgress(tasks) }}%</h1>
+                </div>
+
+                <div class="progress mb-4" style="height: 20px">
+                  <div
+                    class="progress-bar bg-success"
+                    [style.width.%]="getProjectProgress(tasks)"
+                  ></div>
+                </div>
+
+                <h4 class="text-secondary fw-normal mb-0">
+                  {{ getCompletedTasks(tasks) }} of {{ getTotalTasks(tasks) }} tasks completed
+                </h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="project-statistics" class="mb-4">
+        <div class="container-fluid px-4">
+          <div class="row g-4">
+            <!-- Total -->
+            <div class="col-lg-4">
+              <div class="card border rounded-4 shadow-sm p-4 h-100">
+                <div class="d-flex align-items-center gap-4">
+                  <div
+                    class="bg-primary-subtle rounded-circle d-flex justify-content-center align-items-center"
+                    style="width: 80px; height: 80px"
+                  >
+                    <i class="fa-regular fa-folder text-primary fs-1"></i>
+                  </div>
+
+                  <div>
+                    <h4 class="text-primary">Total Tasks</h4>
+
+                    <h1 class="fw-bold display-5 mb-0">{{ getTotalTasks(tasks) }}</h1>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Completed -->
+            <div class="col-lg-4">
+              <div class="card border rounded-4 shadow-sm p-4 h-100">
+                <div class="d-flex align-items-center gap-4">
+                  <div
+                    class="bg-success-subtle rounded-circle d-flex justify-content-center align-items-center"
+                    style="width: 80px; height: 80px"
+                  >
+                    <i class="fa-solid fa-check text-success fs-1"></i>
+                  </div>
+
+                  <div>
+                    <h4 class="text-success">Completed</h4>
+
+                    <h1 class="fw-bold display-5 mb-0">{{ getCompletedTasks(tasks) }}</h1>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Remaining -->
+            <div class="col-lg-4">
+              <div class="card border rounded-4 shadow-sm p-4 h-100">
+                <div class="d-flex align-items-center gap-4">
+                  <div
+                    class="bg-warning-subtle rounded-circle d-flex justify-content-center align-items-center"
+                    style="width: 80px; height: 80px"
+                  >
+                    <i class="fa-regular fa-clock text-warning fs-1"></i>
+                  </div>
+
+                  <div>
+                    <h4 class="text-warning">Remaining</h4>
+
+                    <h1 class="fw-bold display-5 mb-0">{{ getRemainingTasks(tasks) }}</h1>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    }
+
+    <!-- Tasks -->
+    <section id="project-tasks" class="mb-5">
+      <div class="container-fluid px-4">
+        <div class="card border rounded-4 shadow-sm p-4">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold mb-0">Tasks</h2>
+          </div>
+
+          <!-- Task -->
+
+          @if (tasks.length === 0) {
+            <div class="card border rounded-4 shadow p-5 text-center d-flex align-items-center">
+              <h3 class="fw-bold">No Tasks Yet</h3>
+              <p class="text-secondary mb-0">Start by creating your first task.</p>
+              <button
+                (click)="openAddTaskModal()"
+                class="btn btn-success mt-3"
+                style="width: fit-content"
+              >
+                Add task
+              </button>
+            </div>
+          } @else {
+            @for (task of tasks; track task.id) {
+              <div class="card border rounded-4 p-4 mb-3 shadow-sm">
+                <div class="row align-items-center">
+                  <div class="col">
+                    <h3 class="fw-bold">{{ task.title }}</h3>
+
+                    <p class="text-secondary mb-3">{{ task.description }}</p>
+
+                    <div class="d-flex gap-3">
+                      <span class="badge text-bg-danger fs-6"> {{ task.priority }} </span>
+                      <select
+                        class="form-select form-select-sm w-auto fw-bold"
+                        [value]="task.status"
+                        (change)="updateTaskStatus(task, $event)"
+                      >
+                        <option value="todo">Todo</option>
+                        <option value="in-progress">In progress</option>
+                        <option value="done">Done</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="col-auto">
+                    <h5 class="text-secondary mb-0">
+                      <i class="fa-regular fa-calendar me-2"></i>
+                      {{ task.dueDate }}
+                    </h5>
+                  </div>
+
+                  <div class="col-auto">
+                    <button class="btn btn-light border">
+                      <i class="fa-solid fa-ellipsis"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            }
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Motivation -->
+    <section id="motivation">
+      <div class="container-fluid px-4">
+        <div class="card border rounded-4 p-5 bg-primary-subtle">
+          <div class="d-flex align-items-center gap-5">
+            <i class="fa-regular fa-clipboard text-primary" style="font-size: 6rem"></i>
+
+            <div>
+              <h1 class="fw-bold mb-3">Keep going! 💪</h1>
+
+              <p class="text-secondary fs-4 mb-0">You are doing great.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  }
+  @if (isAddTaskModalOpen) {
+    <app-add-task-modal
+      (close)="closeAddTaskModal()"
+      [projectId]="projectId"
+      (taskAdded)="onTaskAdded()"
+    >
+    </app-add-task-modal>
+  }
+</main>

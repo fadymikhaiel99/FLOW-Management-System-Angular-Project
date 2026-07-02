@@ -1,0 +1,49 @@
+<div class="modal-overlay">
+  <div class="modal-card">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h3 class="mb-0">Add New Task</h3>
+
+      <button class="btn btn-light" (click)="onClose()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <form [formGroup]="addTaskForm" (ngSubmit)="onSubmit()">
+      <div class="m-3">
+        <label class="form-label ps-1 fw-bold">Task title :</label>
+        <input type="text" formControlName="title" class="form-control" />
+      </div>
+      <div class="m-3">
+        <label class="form-label ps-1 fw-bold">Task description :</label>
+        <input type="text" formControlName="description" class="form-control" />
+      </div>
+      <div class="m-3">
+        <label class="form-label ps-1 fw-bold">Status</label>
+        <select class="form-select" formControlName="status">
+          <option value="todo">Todo</option>
+          <option value="in-progress">In Progress</option>
+          <option value="done">Done</option>
+        </select>
+      </div>
+      <div class="m-3">
+        <label class="form-label ps-1 fw-bold">Priority</label>
+        <select class="form-select" formControlName="priority">
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+      </div>
+      <div class="m-3">
+        <label class="form-label ps-1 fw-bold">Due Date</label>
+        <input type="date" class="form-control" formControlName="dueDate" />
+      </div>
+      <div class="m-3 d-flex justify-content-center gap-3">
+        <button type="button" class="btn btn-danger shadow" (click)="onClose()">Discard</button>
+        <button type="submit" class="btn btn-primary shadow" [disabled]="addTaskForm.invalid">
+          Add task
+        </button>
+      </div>
+      <!-- <pre>{{ addTaskForm.value | json }}</pre> -->
+    </form>
+  </div>
+</div>

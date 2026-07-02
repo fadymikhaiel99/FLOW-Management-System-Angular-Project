@@ -1,0 +1,73 @@
+<div class="container">
+  <form
+    class="d-flex justify-content-center align-items-center w-100 h-100"
+    [formGroup]="loginForm"
+    (ngSubmit)="login()"
+  >
+    <div class="form-control w-50 shadow-lg p-4">
+      <div class="form-header">
+        <h2 class="welcome text-center mt-3 fw-bold">Welcome in FLOW</h2>
+      </div>
+      <div class="login-inputes">
+        <div class="container d-flex flex-column align-items-center">
+          <div class="input-group">
+            <input
+              formControlName="email"
+              class="form-control"
+              type="email"
+              placeholder="Enter your Email"
+            />
+          </div>
+          <div
+            class="email-alert text-danger fw-bold d-flex justify-content-center align-items-center mt-2 w-75"
+          >
+            @if (
+              this.loginForm.get('email')?.errors?.['required'] &&
+              this.loginForm.get('email')?.touched
+            ) {
+              <p>* Email is Reauired</p>
+            } @else if (
+              this.loginForm.get('email')?.errors?.['email'] && this.loginForm.get('email')?.touched
+            ) {
+              <p>* Email form is invalid</p>
+            }
+          </div>
+          <div class="input-group mt-3">
+            <input
+              (focus)="isPasswordFocus = true"
+              formControlName="password"
+              class="form-control"
+              type="password"
+              placeholder="Enter your Password"
+            />
+          </div>
+          <div
+            class="Password-alert text-danger fw-bold d-flex justify-content-center align-items-center mt-2 w-75"
+          >
+            @if (
+              this.loginForm.get('password')?.errors?.['required'] &&
+              this.loginForm.get('password')?.touched
+            ) {
+              <p>* Password is Reauired</p>
+            } @else if (this.loginForm.get('password')?.errors?.['pattern'] && isPasswordFocus) {
+              <p>
+                * Password must be at least 8 characters and include uppercase, lowercase, number,
+                and special character.
+              </p>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="login-btn d-flex flex-column justify-content-around align-items-center">
+        <button class="btn btn-primary mt-4 w-50 fw-bold rounded-5">Login</button>
+        <a class="text-decoration-none mt-4" href="#">Forget Password?</a>
+        <button
+          routerLink="/register"
+          class="btn btn-light border-primary text-primary mt-4 w-50 fw-bold rounded-5"
+        >
+          Create New Account
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

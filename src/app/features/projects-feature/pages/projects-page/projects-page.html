@@ -1,0 +1,98 @@
+<section id="page-guide" class="py-3 px-3 bg-body position-sticky top-0 z-1 shadow-sm">
+  <div class="container">
+    <div class="d-flex justify-content-between">
+      <div>
+        <h2 class="page-title fw-bold">Projects</h2>
+      </div>
+      <div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects-board" class="py-4">
+  <div class="container">
+    <div class="d-flex justify-content-center">
+      <div class="row g-3">
+        <div class="projects-body d-flex flex-column position-relative">
+          <div
+            class="add-project-btn mb-2 d-flex justify-content-center position-sticky top-0 pt-3 z-3"
+          >
+            <button class="btn btn-primary d-flex align-items-center fw-bolder shadow">
+              <i class="fa-solid fa-folder-plus fs-4"></i>
+              New Project
+            </button>
+          </div>
+
+          @if (projects$ | async; as projects) {
+            @if (projects.length > 0) {
+              <div
+                class="card-holder min-vh-100 border p-1 rounded-3 w-100 d-flex justify-content-start flex-wrap"
+              >
+                @for (project of projects; track project.id) {
+                  <div class="col-xl-4 col-lg-6 col-md-12 p-3">
+                    <div class="card shadow-sm rounded-4">
+                      <div class="card-body">
+                        <div class="card-title d-flex justify-content-between align-items-center">
+                          <h3>{{ project.title }}</h3>
+                          <i class="fa-solid fa-thumbtack fs-4 text-info"></i>
+                        </div>
+
+                        <div class="line"></div>
+
+                        <div class="card-subtitle">
+                          <p>
+                            {{ project.description }}
+                          </p>
+                        </div>
+
+                        <div class="row d-flex align-items-center">
+                          <div class="col-9">
+                            <div
+                              class="progress"
+                              role="progressbar"
+                              aria-label="Basic example"
+                              aria-valuenow="75"
+                              aria-valuemin="0"
+                              aria-valuemax="100"
+                            >
+                              <div
+                                class="progress-bar"
+                                [style.width.%]="getProgress(project)"
+                              ></div>
+                            </div>
+                          </div>
+
+                          <div class="col-3 fw-bold fs-5">{{ getProgress(project) }}%</div>
+                        </div>
+
+                        <div class="completed-tasks mt-1">
+                          <i class="fa-solid fa-square-check text-primary"></i>
+                          {{ project.completedTasks }}/{{ project.totalTasks }}
+                          Completed Tasks
+                        </div>
+
+                        <div class="proj-details-btn d-flex justify-content-center">
+                          <button
+                            class="btn btn-outline-primary mt-4 border-2 fw-bolder"
+                            routerLink="/project/{{ project.id }}"
+                          >
+                            View Project
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+          } @else {
+            <div class="d-flex flex-column justify-content-center align-items-center bg-body p-5">
+              <h3>No Projects Yet</h3>
+              <p class="text-muted">Create your first project to get started.</p>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,37 @@
+.card-body {
+  padding: 25px;
+}
+.card-holder {
+  background: #0a57ca21;
+}
+.percent {
+  width: 50px;
+  height: 50px;
+  transform: translate(220px, -9px);
+  font-size: 20px;
+  font-weight: 600;
+}
+.card-title {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 5px;
+}
+.line {
+  content: '';
+  width: 100%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.303);
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+.card-title i {
+  transform: rotate(40deg) translateY(-30%);
+}
+@media (max-width: 350px) {
+  .page-title {
+    display: none;
+  }
+  #page-guide {
+    min-height: 70px;
+  }
+}

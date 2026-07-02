@@ -1,0 +1,81 @@
+<div class="sidebar d-flex flex-column flex-shrink-0 p-3 vh-100 top-0 position-sticky">
+  <div>
+    <a
+      routerLink="/home"
+      class="d-flex align-items-center mb-3 mb-md-0 me-md-auto justify-content-center text-decoration-none"
+    >
+      .
+      <i class="fa-solid fa-chart-simple"></i>
+      <h1 class="fw-bold">Flow</h1>
+    </a>
+  </div>
+
+  <hr />
+  @if (isLoggedIn) {
+    <ul class="nav nav-pills flex-column mb-auto fw-bold">
+      <li class="nav-item">
+        <i routerLink="/home" class="nav-link fa-regular fa-house"></i>
+        <a routerLink="/home" class="nav-link"> Home </a>
+      </li>
+      <li>
+        <i routerLink="/dashboard" class="nav-link fa-solid fa-chart-pie"></i>
+        <a routerLink="/dashboard" class="nav-link"> Dashboard </a>
+      </li>
+      <li>
+        <i routerLink="/projects" class="nav-link fa-regular fa-folder"></i>
+        <a routerLink="/projects" class="nav-link"> Projects </a>
+      </li>
+      <li>
+        <i routerLink="/tasks" class="nav-link fa-solid fa-list-check"></i>
+        <a routerLink="/tasks" class="nav-link">Tasks </a>
+      </li>
+      <li>
+        <i routerLink="/today" class="nav-link fa-regular fa-clipboard"></i>
+        <a routerLink="/today" class="nav-link"> Today </a>
+      </li>
+    </ul>
+    <div class="mb-4 rounded-3 bg-danger">
+      <ul class="nav nav-pills flex-column mb-auto fw-bold">
+        <li class="nav-item d-flex justify-content-center">
+          <button
+            (click)="logout()"
+            class="btn fs-5 fw-bold text-light d-flex justify-content-center align-items-center"
+          >
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+  } @else {
+    <div class="mb-4">
+      <ul class="nav nav-pills flex-column mb-auto fw-bold">
+        <li class="nav-item">
+          <i routerLink="/home" class="nav-link fa-regular fa-house"></i>
+          <a routerLink="/home" class="nav-link"> Home </a>
+        </li>
+        <li>
+          <i routerLink="/tasks" class="nav-link fa-solid fa-list-check"></i>
+          <a routerLink="/tasks" class="nav-link">Tasks </a>
+        </li>
+        <li>
+          <i routerLink="/today" class="nav-link fa-regular fa-clipboard"></i>
+          <a routerLink="/today" class="nav-link"> Today </a>
+        </li>
+      </ul>
+    </div>
+    <div class="mb-4">
+      <ul class="nav nav-pills flex-column mb-auto fw-bold">
+        <li class="nav-item">
+          <i routerLink="/login" class="fa-solid fa-person-arrow-down-to-line"></i>
+          <a routerLink="/login" class="nav-link"> Login </a>
+        </li>
+        <li>
+          <i routerLink="/register" class="fa-solid fa-person-circle-plus"></i>
+          <a routerLink="/register" class="nav-link mt-2"> Signup </a>
+        </li>
+      </ul>
+    </div>
+  }
+  <hr />
+</div>

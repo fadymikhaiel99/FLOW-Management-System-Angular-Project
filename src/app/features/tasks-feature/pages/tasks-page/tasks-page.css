@@ -1,0 +1,22 @@
+.tasks-board {
+  min-height: 100vh;
+}
+
+.column {
+  background: #0b5dd717;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.column-header {
+  color: #0b5ed7;
+  margin-bottom: 16px;
+}
+
+.task-card {
+  background: white;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}

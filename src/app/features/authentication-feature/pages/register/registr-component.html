@@ -1,0 +1,148 @@
+<div class="container">
+  <form
+    [formGroup]="registerationForm"
+    class="w-100 h-100 d-flex justify-content-center align-items-center"
+    (ngSubmit)="register()"
+  >
+    <div class="form-control w-50 shadow-lg p-4">
+      <div class="form-header">
+        <h2 class="welcome text-center mt-3 fw-bold">Welcome in FLOW</h2>
+      </div>
+      <div class="login-inputes">
+        <div class="container d-flex flex-column align-items-center">
+          <div class="input-group mt-1">
+            <input
+              formControlName="name"
+              class="form-control"
+              type="text"
+              placeholder="Enter your full name"
+            />
+          </div>
+          <div
+            class="name-alerts text-danger fw-bold d-flex justify-content-center align-items-center mt-2 w-75"
+          >
+            @if (
+              this.registerationForm.get('name')?.errors?.['minlength'] &&
+              this.registerationForm.get('name')?.touched
+            ) {
+              <p>* Minimum Name length is 8 letters.</p>
+            } @else if (
+              this.registerationForm.get('name')?.errors?.['maxlength'] &&
+              this.registerationForm.get('name')?.touched
+            ) {
+              <p>* You have exceeded the allowed name length; you can remove the last one.</p>
+            } @else if (
+              this.registerationForm.get('name')?.errors?.['required'] &&
+              this.registerationForm.get('name')?.touched
+            ) {
+              <p>* Name is Reauired</p>
+            }
+          </div>
+          <div class="input-group mt-1">
+            <input
+              formControlName="email"
+              class="form-control"
+              type="email"
+              placeholder="Enter your Email"
+            />
+          </div>
+          <div
+            class="email-alert text-danger fw-bold d-flex justify-content-center align-items-center mt-2 w-75"
+          >
+            @if (
+              this.registerationForm.get('email')?.errors?.['required'] &&
+              this.registerationForm.get('email')?.touched
+            ) {
+              <p>* Email is Reauired</p>
+            } @else if (
+              this.registerationForm.get('email')?.errors?.['email'] &&
+              this.registerationForm.get('email')?.touched
+            ) {
+              <p>* Email form is invalid</p>
+            }
+          </div>
+          <div class="input-group mt-1">
+            <input
+              (focus)="isPasswordFocus = true"
+              formControlName="password"
+              class="form-control"
+              type="password"
+              placeholder="Enter your Password"
+            />
+          </div>
+          <div
+            class="Password-alert text-danger fw-bold d-flex justify-content-center align-items-center mt-2 w-75"
+          >
+            @if (
+              this.registerationForm.get('password')?.errors?.['required'] &&
+              this.registerationForm.get('password')?.touched
+            ) {
+              <p>* Password is Reauired</p>
+            } @else if (
+              this.registerationForm.get('password')?.errors?.['pattern'] && isPasswordFocus
+            ) {
+              <p>
+                * Password must be at least 8 characters and include uppercase, lowercase, number,
+                and special character.
+              </p>
+            }
+          </div>
+          <div class="input-group mt-1">
+            <input
+              formControlName="rePassword"
+              class="form-control"
+              type="password"
+              placeholder="Confirm your password"
+            />
+          </div>
+          <div
+            class="rePassword-alert text-danger fw-bold d-flex justify-content-center align-items-center mt-2 w-75"
+          >
+            @if (
+              this.registerationForm.getError('missMatch') &&
+              this.registerationForm.get('rePassword')?.touched
+            ) {
+              <p>* Password is Not Match.</p>
+            }
+          </div>
+          <div class="input-group mt-1">
+            <input
+              (focus)="isPhoneValid = true"
+              formControlName="phone"
+              class="form-control"
+              type="text"
+              placeholder="Enter your phone number"
+            />
+          </div>
+          <div
+            class="phone-alert text-danger fw-bold d-flex justify-content-center align-items-center mt-2 w-75"
+          >
+            @if (
+              this.registerationForm.get('phone')?.errors?.['required'] &&
+              this.registerationForm.get('phone')?.touched
+            ) {
+              <p>* Phone number is required</p>
+            } @else if (this.registerationForm.get('phone')?.errors?.['pattern'] && isPhoneValid) {
+              <p>* Enter a Valid Egyptian phone number</p>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="login-btn d-flex flex-column justify-content-around align-items-center">
+        <button
+          [disabled]="this.registerationForm.invalid"
+          class="btn btn-primary mt-4 w-50 fw-bold rounded-5"
+        >
+          Submit
+        </button>
+
+        <button
+          routerLink="/login"
+          class="btn btn-light border-primary text-primary mt-4 w-50 fw-bold rounded-5"
+        >
+          I already have an Account
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

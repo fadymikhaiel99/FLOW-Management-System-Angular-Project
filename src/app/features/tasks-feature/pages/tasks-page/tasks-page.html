@@ -1,0 +1,83 @@
+<section id="page-title" class="py-3 px-3 bg-body position-sticky top-0 z-1 shadow-sm">
+  <div class="container">
+    <div class="d-flex justify-content-between">
+      <div>
+        <h2>Tasks</h2>
+      </div>
+      <div>
+        <button class="btn btn-primary">Add Task</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="tasks-board p-4">
+  <div class="row g-4">
+    <!-- Todo Column -->
+    <div class="col-lg-4 col-md-6 col-sm-12">
+      <div class="column">
+        <div class="column-header">
+          <h5>Todo</h5>
+        </div>
+
+        <!-- Task Card -->
+        <div class="task-card">
+          <h6>Design Login Page</h6>
+          <p>Create login form and validation</p>
+
+          <div class="d-flex justify-content-between">
+            <span class="badge bg-danger">High</span>
+            <span>10 Jun</span>
+          </div>
+        </div>
+
+        <div class="task-card">
+          <h6>Create Navbar</h6>
+          <p>Responsive navigation bar</p>
+
+          <div class="d-flex justify-content-between">
+            <span class="badge bg-warning">Medium</span>
+            <span>12 Jun</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- In Progress -->
+    <div class="col-lg-4 col-md-6 col-sm-12">
+      <div class="column">
+        <div class="column-header">
+          <h5>In Progress</h5>
+        </div>
+
+        <div class="task-card">
+          <h6>Dashboard UI</h6>
+          <p>Create dashboard layout</p>
+
+          <div class="d-flex justify-content-between">
+            <span class="badge bg-primary">Medium</span>
+            <span>15 Jun</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Done -->
+    <div class="col-lg-4 col-md-6 col-sm-12">
+      <div class="column">
+        <div class="column-header">
+          <h5>Done</h5>
+        </div>
+
+        <div class="task-card">
+          <h6>Project Setup</h6>
+          <p>Angular project initialized</p>
+
+          <div class="d-flex justify-content-between">
+            <span class="badge bg-success">Done</span>
+            <span>5 Jun</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
