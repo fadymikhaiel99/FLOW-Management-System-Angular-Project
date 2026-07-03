@@ -207,9 +207,17 @@
                     <p class="text-secondary mb-3">{{ task.description }}</p>
 
                     <div class="d-flex gap-3">
-                      <span class="badge text-bg-danger fs-6"> {{ task.priority }} </span>
                       <select
-                        class="form-select form-select-sm w-auto fw-bold"
+                        class="form-select form-select-sm w-auto fw-bold bg-warning"
+                        [value]="task.priority"
+                        (change)="updateTaskPriority(task, $event)"
+                      >
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                      </select>
+                      <select
+                        class="form-select form-select-sm w-auto fw-bold bg-danger"
                         [value]="task.status"
                         (change)="updateTaskStatus(task, $event)"
                       >
@@ -228,8 +236,8 @@
                   </div>
 
                   <div class="col-auto">
-                    <button class="btn btn-light border">
-                      <i class="fa-solid fa-ellipsis"></i>
+                    <button class="btn btn-danger m-3 w-auto" (click)="deleteTask(task.id)">
+                      <i class="fa-solid fa-trash-can me-2"></i>Delete
                     </button>
                   </div>
                 </div>

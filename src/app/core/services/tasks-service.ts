@@ -18,4 +18,10 @@ export class TasksService {
   PatchTaskStatus(taskId: string, body: Partial<Task>) {
     return this._HttpClient.patch<Task>(`${this.baseUrl}/tasks/${taskId}`, body);
   }
+  patchTaskPriority(taskId: string, body: Partial<Task>) {
+    return this._HttpClient.patch<Task>(`${this.baseUrl}/tasks/${taskId}`, body);
+  }
+  deleteTaskById(taskId: string) {
+    return this._HttpClient.delete(`${this.baseUrl}/tasks/${taskId}`);
+  }
 }

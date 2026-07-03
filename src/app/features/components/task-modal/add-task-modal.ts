@@ -1,12 +1,11 @@
-import { JsonPipe } from '@angular/common';
-import { Component, EventEmitter, Input, Output, output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { TasksService } from '../../../core/services/tasks-service';
 import { Task } from '../../../core/modals/projects-interface';
+import { TasksService } from '../../../core/services/tasks-service';
 
 @Component({
   selector: 'app-add-task-modal',
-  imports: [ReactiveFormsModule, JsonPipe],
+  imports: [ReactiveFormsModule],
   templateUrl: './add-task-modal.html',
   styleUrl: './add-task-modal.css',
 })

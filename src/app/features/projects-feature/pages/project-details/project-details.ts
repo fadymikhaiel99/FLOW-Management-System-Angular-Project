@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ProjectsService } from '../../../../core/services/projects-service';
 import { Project, Task } from '../../../../core/modals/projects-interface';
@@ -61,16 +61,33 @@ export class ProjectDetails implements OnInit {
   }
   updateTaskStatus(task: Task, event: Event): void {
     const newStatus = (event.target as HTMLSelectElement).value;
-    console.log('Before PATCH');
     this._TasksService.PatchTaskStatus(task.id, { status: newStatus }).subscribe({
-      next: (res) => {
-        console.log('PATCH Success');
-        console.log('Reloading...');
+      next: () => {
         this.refresh$.next();
+      },
+    });
+  }
+  updateTaskPriority(task: Task, event: Event): void {
+    const newPriority = (event.target as HTMLSelectElement).value;
+    this._TasksService.patchTaskPriority(task.id, { priority: newPriority }).subscribe({
+      next: (res) => {
         console.log(res);
       },
     });
+    console.log(newPriority);
     console.log(task.id);
-    console.log(newStatus);
+  }
+  deleteTask(taskId: string): void {
+    const isConfirmed = confirm('Are you sure you want to delete this task?');
+
+    if (!isConfirmed) {
+      return;
+    }
+    console.log(taskId);
+    this._TasksService.deleteTaskById(taskId).subscribe({
+      next: () => {
+        this.refresh$.next();
+      },
+    });
   }
 }
