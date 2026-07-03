@@ -3,7 +3,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ProjectsService } from '../../../../core/services/projects-service';
 import { Project, Task } from '../../../../core/modals/projects-interface';
 import { AsyncPipe } from '@angular/common';
-import { Observable, switchMap } from 'rxjs';
+import { BehaviorSubject, Observable, switchMap } from 'rxjs';
 import { TasksService } from '../../../../core/services/tasks-service';
 import { AddTaskModal } from '../../../components/task-modal/add-task-modal';
 
@@ -14,6 +14,7 @@ import { AddTaskModal } from '../../../components/task-modal/add-task-modal';
   styleUrl: './project-details.css',
 })
 export class ProjectDetails implements OnInit {
+  private refresh$ = new BehaviorSubject<void>(undefined);
   projectId: string = '';
   project$!: Observable<Project>;
   tasks$!: Observable<Task[]>;
@@ -25,28 +26,17 @@ export class ProjectDetails implements OnInit {
     private _TasksService: TasksService,
   ) {}
   ngOnInit(): void {
-    this.project$ = this._ActivatedRoute.params.pipe(
-      switchMap((params) => {
-        this.projectId = params['id'];
-        return this._ProjectsService.getSpecificProject(params['id']);
-      }),
+    this.projectId = this._ActivatedRoute.snapshot.params['id'];
+    this.project$ = this._ProjectsService.getSpecificProject(this.projectId);
+    this.tasks$ = this.refresh$.pipe(
+      switchMap(() => this._TasksService.getTasksByProjectId(this.projectId)),
     );
-    this.loadTasks();
   }
   onTaskAdded() {
     this.closeAddTaskModal();
-    this.loadTasks();
+    this.refresh$.next();
   }
-  loadTasks() {
-    console.log('loadTasks called');
 
-    this.tasks$ = this._ActivatedRoute.params.pipe(
-      switchMap((params) => {
-        console.log('params emitted', params['id']);
-        return this._TasksService.getTasksByProjectId(params['id']);
-      }),
-    );
-  }
   openAddTaskModal() {
     this.isAddTaskModalOpen = true;
   }
@@ -76,8 +66,7 @@ export class ProjectDetails implements OnInit {
       next: (res) => {
         console.log('PATCH Success');
         console.log('Reloading...');
-
-        this.loadTasks();
+        this.refresh$.next();
         console.log(res);
       },
     });
