@@ -1,0 +1,31 @@
+<div class="modal-overlay">
+  <div class="modal-card">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h3 class="mb-0">Add New Project</h3>
+
+      <button class="btn btn-light" (click)="onCloseModal()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <form [formGroup]="addProjectModal" (ngSubmit)="createProject()">
+      <div class="m-3">
+        <label class="form-label ps-1 fw-bold">Project Title :</label>
+        <input type="text" formControlName="title" class="form-control" />
+      </div>
+      <div class="m-3">
+        <label class="form-label ps-1 fw-bold">Project description :</label>
+        <input type="text" formControlName="description" class="form-control" />
+      </div>
+
+      <div class="m-3 d-flex justify-content-center gap-3">
+        <button type="button" class="btn btn-danger shadow" (click)="onCloseModal()">
+          Discard
+        </button>
+        <button type="submit" class="btn btn-primary shadow" [disabled]="addProjectModal.invalid">
+          Add Project
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

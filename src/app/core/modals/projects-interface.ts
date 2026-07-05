@@ -31,3 +31,9 @@ export interface Task {
   projectId: string;
   dueDate: string;
 }
+export interface ProjectCard extends Project {
+  completedTasks: number;
+  totalTasks: number;
+  progress: number;
+}
+export type CreateProject = Omit<Project, 'id'>;

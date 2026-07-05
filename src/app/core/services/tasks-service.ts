@@ -9,6 +9,9 @@ import { Task } from '../modals/projects-interface';
 export class TasksService {
   private baseUrl: string = 'http://localhost:3000';
   constructor(private _HttpClient: HttpClient) {}
+  getTasks(): Observable<Task[]> {
+    return this._HttpClient.get<Task[]>(`${this.baseUrl}/tasks/`);
+  }
   getTasksByProjectId(projectId: string): Observable<Task[]> {
     return this._HttpClient.get<Task[]>(`${this.baseUrl}/tasks?projectId=${projectId}`);
   }
