@@ -76,16 +76,22 @@
 
                         <div class="proj-details-btn d-flex justify-content-center gap-3">
                           <button
+                            class="btn btn-danger mt-4 border-1 fw-bolder"
+                            (click)="deleteProject(project.id)"
+                          >
+                            <i class="fa-solid fa-trash-can"></i>
+                          </button>
+                          <button
                             class="btn btn-outline-primary mt-4 border-2 fw-bolder"
                             routerLink="/project/{{ project.id }}"
                           >
                             View Project
                           </button>
                           <button
-                            class="btn btn-danger mt-4 border-1 fw-bolder"
-                            (click)="deleteProject(project.id)"
+                            class="btn btn-success mt-4 border-1 fw-bolder"
+                            (click)="openEditProjectModal(project)"
                           >
-                            <i class="fa-solid fa-trash-can me-2"></i>Delete
+                            <i class="fa-solid fa-pen-to-square"></i>
                           </button>
                         </div>
                       </div>
@@ -108,4 +114,11 @@
 @if (isAddProjectModalOpen) {
   <app-add-project-modal (projectAdded)="loadProjectsCards()" (closeModal)="closeAddProjectModal()">
   </app-add-project-modal>
+}
+@if (isEditProjectModalOpen) {
+  <app-edit-project-modal
+    [project]="selectedProject!"
+    (projectUpdated)="closeEditProjectModal()"
+    (discardEditing)="closeEditProjectModal()"
+  ></app-edit-project-modal>
 }

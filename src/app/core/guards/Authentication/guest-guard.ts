@@ -9,6 +9,6 @@ export const guestGuard: CanActivateFn = (route, state) => {
   if (!_AuthenticationService.isAuthenticated()) {
     return true;
   } else {
-    return _Router.createUrlTree(['/dashboard']);
+    return _Router.createUrlTree(['/projects']);
   }
 };

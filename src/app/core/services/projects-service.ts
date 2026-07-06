@@ -36,4 +36,7 @@ export class ProjectsService {
       switchMap(() => this.deleteProjectById(projectId)),
     );
   }
+  editProject(project: Project) {
+    return this._HttpClient.patch<Project>(`${this.baseUrl}/projects/${project.id}`, project);
+  }
 }

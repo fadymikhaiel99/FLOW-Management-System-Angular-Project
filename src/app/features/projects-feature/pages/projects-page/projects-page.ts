@@ -1,22 +1,25 @@
 import { Component, Input, Output } from '@angular/core';
 import { ProjectsService } from '../../../../core/services/projects-service';
 import { BehaviorSubject, combineLatest, map, Observable, switchMap } from 'rxjs';
-import { ProjectCard } from '../../../../core/modals/projects-interface';
+import { Project, ProjectCard } from '../../../../core/modals/projects-interface';
 import { AsyncPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { getProjectProgress } from '../../../../core/utils/project-utils';
 import { TasksService } from '../../../../core/services/tasks-service';
 import { AddProjectModal } from '../../../components/add-project-modal/add-project-modal';
+import { EditProjectModal } from '../../../components/edit-project-modal/edit-project-modal';
 
 @Component({
   selector: 'app-projects-page',
-  imports: [AsyncPipe, RouterLink, AddProjectModal],
+  imports: [AsyncPipe, RouterLink, AddProjectModal, EditProjectModal],
   templateUrl: './projects-page.html',
   styleUrl: './projects-page.css',
 })
 export class ProjectsPage {
   refresh$ = new BehaviorSubject<void>(undefined);
   isAddProjectModalOpen: boolean = false;
+  isEditProjectModalOpen: boolean = false;
+  selectedProject: Project | null = null;
   projectsWithStats$: Observable<ProjectCard[]> = this.refresh$.pipe(
     switchMap(() =>
       combineLatest([this._ProjectsService.getProjects(), this._TasksService.getTasks()]),
@@ -70,5 +73,13 @@ export class ProjectsPage {
         console.error(err);
       },
     });
+  }
+  openEditProjectModal(project: Project) {
+    this.selectedProject = project;
+    this.isEditProjectModalOpen = true;
+  }
+  closeEditProjectModal() {
+    this.isEditProjectModalOpen = false;
+    this.refresh$.next();
   }
 }
