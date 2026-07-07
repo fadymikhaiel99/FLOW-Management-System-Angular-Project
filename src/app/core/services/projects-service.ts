@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { forkJoin, Observable, of, switchMap } from 'rxjs';
+import { BehaviorSubject, forkJoin, Observable, of, switchMap, tap } from 'rxjs';
 import { CreateProject, Project } from '../modals/projects-interface';
 import { TasksService } from './tasks-service';
 
@@ -8,12 +8,20 @@ import { TasksService } from './tasks-service';
   providedIn: 'root',
 })
 export class ProjectsService {
+  private projectsSubject = new BehaviorSubject<Project[]>([]);
+  projects$ = this.projectsSubject.asObservable();
   baseUrl: string = 'http://localhost:3000';
   constructor(
     private _HttpClient: HttpClient,
     private _TasksService: TasksService,
   ) {}
-
+  loadProjects(): void {
+    this.getProjects().subscribe({
+      next: (projects) => {
+        this.projectsSubject.next(projects);
+      },
+    });
+  }
   getProjects(): Observable<Project[]> {
     return this._HttpClient.get<Project[]>(`http://localhost:3000/projects`);
   }
@@ -21,7 +29,11 @@ export class ProjectsService {
     return this._HttpClient.get<Project>(`http://localhost:3000/projects/${projectId}`);
   }
   addProject(project: CreateProject): Observable<Project> {
-    return this._HttpClient.post<Project>(`${this.baseUrl}/projects`, project);
+    return this._HttpClient.post<Project>(`${this.baseUrl}/projects`, project).pipe(
+      tap(() => {
+        this.loadProjects();
+      }),
+    );
   }
   deleteProjectById(projectId: string) {
     return this._HttpClient.delete(`${this.baseUrl}/projects/${projectId}`);
@@ -34,9 +46,16 @@ export class ProjectsService {
         return deleteRequests.length ? forkJoin(deleteRequests) : of([]);
       }),
       switchMap(() => this.deleteProjectById(projectId)),
+      tap(() => {
+        this.loadProjects();
+      }),
     );
   }
   editProject(project: Project) {
-    return this._HttpClient.patch<Project>(`${this.baseUrl}/projects/${project.id}`, project);
+    return this._HttpClient.patch<Project>(`${this.baseUrl}/projects/${project.id}`, project).pipe(
+      tap(() => {
+        this.loadProjects();
+      }),
+    );
   }
 }

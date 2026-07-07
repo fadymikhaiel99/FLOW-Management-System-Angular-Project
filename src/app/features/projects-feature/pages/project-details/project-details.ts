@@ -3,7 +3,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ProjectsService } from '../../../../core/services/projects-service';
 import { Project, Task } from '../../../../core/modals/projects-interface';
 import { AsyncPipe } from '@angular/common';
-import { BehaviorSubject, Observable, switchMap } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import { TasksService } from '../../../../core/services/tasks-service';
 import { AddTaskModal } from '../../../components/task-modal/add-task-modal';
 
@@ -14,9 +14,8 @@ import { AddTaskModal } from '../../../components/task-modal/add-task-modal';
   styleUrl: './project-details.css',
 })
 export class ProjectDetails implements OnInit {
-  private refresh$ = new BehaviorSubject<void>(undefined);
   projectId: string = '';
-  project$!: Observable<Project>;
+  project$!: Observable<Project | undefined>;
   tasks$!: Observable<Task[]>;
   isAddTaskModalOpen: boolean = false;
 
@@ -27,14 +26,15 @@ export class ProjectDetails implements OnInit {
   ) {}
   ngOnInit(): void {
     this.projectId = this._ActivatedRoute.snapshot.params['id'];
-    this.project$ = this._ProjectsService.getSpecificProject(this.projectId);
-    this.tasks$ = this.refresh$.pipe(
-      switchMap(() => this._TasksService.getTasksByProjectId(this.projectId)),
+    this.project$ = this._ProjectsService.projects$.pipe(
+      map((projects) => projects.find((project) => project.id === this.projectId)),
+    );
+    this.tasks$ = this._TasksService.tasks$.pipe(
+      map((tasks) => tasks.filter((task) => task.projectId === this.projectId)),
     );
   }
   onTaskAdded() {
     this.closeAddTaskModal();
-    this.refresh$.next();
   }
 
   openAddTaskModal() {
@@ -62,9 +62,7 @@ export class ProjectDetails implements OnInit {
   updateTaskStatus(task: Task, event: Event): void {
     const newStatus = (event.target as HTMLSelectElement).value;
     this._TasksService.PatchTaskStatus(task.id, { status: newStatus }).subscribe({
-      next: () => {
-        this.refresh$.next();
-      },
+      next: () => {},
     });
   }
   updateTaskPriority(task: Task, event: Event): void {
@@ -84,10 +82,6 @@ export class ProjectDetails implements OnInit {
       return;
     }
     console.log(taskId);
-    this._TasksService.deleteTaskById(taskId).subscribe({
-      next: () => {
-        this.refresh$.next();
-      },
-    });
+    this._TasksService.deleteTaskById(taskId).subscribe();
   }
 }

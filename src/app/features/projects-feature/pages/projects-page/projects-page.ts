@@ -1,4 +1,4 @@
-import { Component, Input, Output } from '@angular/core';
+import { Component, Input, OnInit, Output } from '@angular/core';
 import { ProjectsService } from '../../../../core/services/projects-service';
 import { BehaviorSubject, combineLatest, map, Observable, switchMap } from 'rxjs';
 import { Project, ProjectCard } from '../../../../core/modals/projects-interface';
@@ -15,44 +15,46 @@ import { EditProjectModal } from '../../../components/edit-project-modal/edit-pr
   templateUrl: './projects-page.html',
   styleUrl: './projects-page.css',
 })
-export class ProjectsPage {
+export class ProjectsPage implements OnInit {
   refresh$ = new BehaviorSubject<void>(undefined);
   isAddProjectModalOpen: boolean = false;
   isEditProjectModalOpen: boolean = false;
   selectedProject: Project | null = null;
-  projectsWithStats$: Observable<ProjectCard[]> = this.refresh$.pipe(
-    switchMap(() =>
-      combineLatest([this._ProjectsService.getProjects(), this._TasksService.getTasks()]),
-    ),
-    map(([projects, tasks]) => {
-      return projects.map((project) => {
-        const projectTasks = tasks.filter((task) => task.projectId === project.id);
-
-        const totalTasks = projectTasks.length;
-
-        const completedTasks = projectTasks.filter((task) => task.status === 'done').length;
-
-        const progress = totalTasks ? Math.round((completedTasks / totalTasks) * 100) : 0;
-
-        return {
-          ...project,
-          totalTasks,
-          completedTasks,
-          progress,
-        };
-      });
-    }),
-  );
+  projectsWithStats$!: Observable<ProjectCard[]>;
 
   constructor(
     private _ProjectsService: ProjectsService,
     private _TasksService: TasksService,
   ) {}
+  ngOnInit(): void {
+    this._ProjectsService.loadProjects();
+    this._TasksService.loadTasks();
+    this.projectsWithStats$ = combineLatest([
+      this._ProjectsService.projects$,
+      this._TasksService.tasks$,
+    ]).pipe(
+      map(([projects, tasks]) => {
+        return projects.map((project) => {
+          const projectTasks = tasks.filter((task) => task.projectId === project.id);
+
+          const totalTasks = projectTasks.length;
+          const completedTasks = projectTasks.filter((task) => task.status === 'done').length;
+
+          const progress = totalTasks ? Math.round((completedTasks / totalTasks) * 100) : 0;
+
+          return {
+            ...project,
+            totalTasks,
+            completedTasks,
+            progress,
+          };
+        });
+      }),
+    );
+  }
 
   getProgress = getProjectProgress;
-  loadProjectsCards() {
-    this.refresh$.next();
-  }
+  loadProjectsCards() {}
 
   openAddProjectModal() {
     this.isAddProjectModalOpen = true;
@@ -66,9 +68,7 @@ export class ProjectsPage {
     if (!isConfirmed) return;
 
     this._ProjectsService.deleteProjectWithTasks(projectId).subscribe({
-      next: () => {
-        this.refresh$.next();
-      },
+      next: () => {},
       error: (err) => {
         console.error(err);
       },
@@ -80,6 +80,5 @@ export class ProjectsPage {
   }
   closeEditProjectModal() {
     this.isEditProjectModalOpen = false;
-    this.refresh$.next();
   }
 }

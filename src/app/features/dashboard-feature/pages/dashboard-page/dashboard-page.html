@@ -1,4 +1,42 @@
-<section id="page-title" class="py-3 px-3 bg-body position-sticky top-0 z-1 shadow-sm">
+@if (dashboardStats$ | async; as stats) {
+  <div class="container p-4">
+    <h2>Dashboard</h2>
+    <div class="row g-4 mt-1">
+      <div class="col-12">
+        <div class="row g-4">
+          <div class="col-md-6 col-xl-3">
+            <div class="card shadow border-0 rounded-4 p-3 d-flex align-items-center">
+              <h6 class="text-muted">Total Projects</h6>
+              <h3 class="fw-bold mb-0">{{ stats.totalProjects }}</h3>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <div class="card shadow border-0 rounded-4 p-3 d-flex align-items-center">
+              <h6 class="text-muted">Tasks currently in progress</h6>
+              <h3 class="fw-bold mb-0">{{ stats.inProgressTasks }}</h3>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <div class="card shadow border-0 rounded-4 p-3 d-flex align-items-center">
+              <h6 class="text-muted">Completed Tasks</h6>
+              <h3 class="fw-bold mb-0">{{ stats.completedTasks }}</h3>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <div class="card shadow border-0 rounded-4 p-3 d-flex align-items-center">
+              <h6 class="text-muted">Pending Tasks</h6>
+              <h3 class="fw-bold mb-0">{{ stats.pendingTasks }}</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12"></div>
+    </div>
+  </div>
+}
+
+<!-- OLD DASHBOARD -->
+<!-- <section id="page-title" class="py-3 px-3 bg-body position-sticky top-0 z-1 shadow-sm">
   <div class="container">
     <div class="d-flex justify-content-between">
       <div>
@@ -6,10 +44,9 @@
       </div>
     </div>
   </div>
-</section>
-<div class="container-fluid py-4">
+</section> -->
+<!-- <div class="container-fluid py-4">
   <div class="row g-4">
-    <!-- Active Projects -->
     <div class="col-lg-3 col-md-6">
       <div class="dashboard-card">
         <div class="d-flex justify-content-between">
@@ -31,7 +68,7 @@
       </div>
     </div>
 
-    <!-- Tasks Completed -->
+     Tasks Completed 
     <div class="col-lg-3 col-md-6">
       <div class="dashboard-card">
         <div class="d-flex justify-content-between">
@@ -49,7 +86,7 @@
       </div>
     </div>
 
-    <!-- In Progress -->
+    !-- In Progress 
     <div class="col-lg-3 col-md-6">
       <div class="dashboard-card">
         <div class="d-flex justify-content-between">
@@ -65,7 +102,7 @@
       </div>
     </div>
 
-    <!-- Today's Focus -->
+    -- Today's Focus --
     <div class="col-lg-3 col-md-6">
       <div class="dashboard-card">
         <div class="d-flex justify-content-between">
@@ -78,10 +115,10 @@
       </div>
     </div>
   </div>
-</div>
+</div> --
 <div class="container-fluid py-4">
   <div class="row g-4">
-    <!-- Weekly Progress -->
+    !-- Weekly Progress --
     <div class="col-lg-5">
       <div class="dashboard-card h-100">
         <div class="d-flex justify-content-between mb-2">
@@ -99,7 +136,7 @@
       </div>
     </div>
 
-    <!-- Recent Projects -->
+    <!-- Recent Projects --
     <div class="col-lg-3">
       <div class="dashboard-card h-100">
         <div class="d-flex justify-content-between mb-4">
@@ -133,7 +170,7 @@
       </div>
     </div>
 
-    <!-- Today's Tasks -->
+    !-- Today's Tasks --
     <div class="col-lg-4">
       <div class="dashboard-card h-100">
         <div class="d-flex justify-content-between mb-4">
@@ -175,29 +212,4 @@
       </div>
     </div>
   </div>
-</div>
-<!-- <section di="dashboard-content">
-  <div class="container">
-    <div class="row p-4"></div>
-    <div class="col-lg-3 col-md-6">
-      <div class="dashboard-card">
-        <div class="d-flex justify-content-between">
-          <span class="card-title">Active Projects</span>
-          <i class="bi bi-three-dots-vertical"></i>
-        </div>
-
-        <h1 class="fw-bold mt-3">12</h1>
-
-        <div class="chart-bars mt-3">
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section> -->
+</div>-->
