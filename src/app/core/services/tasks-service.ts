@@ -11,7 +11,7 @@ export class TasksService {
   tasks$ = this.tasksSubject.asObservable();
   private baseUrl: string = 'http://localhost:3000';
   constructor(private _HttpClient: HttpClient) {}
-  loadTasks(): void {
+  fetchTasks(): void {
     this.getTasks().subscribe({
       next: (tasks) => {
         this.tasksSubject.next(tasks);
@@ -27,29 +27,25 @@ export class TasksService {
   addTask(task: Task): Observable<Task> {
     return this._HttpClient.post<Task>(`${this.baseUrl}/tasks`, task).pipe(
       tap(() => {
-        this.loadTasks();
+        this.fetchTasks();
       }),
     );
   }
   PatchTaskStatus(taskId: string, body: Partial<Task>) {
     return this._HttpClient.patch<Task>(`${this.baseUrl}/tasks/${taskId}`, body).pipe(
       tap(() => {
-        this.loadTasks();
+        this.fetchTasks();
       }),
     );
   }
   patchTaskPriority(taskId: string, body: Partial<Task>) {
     return this._HttpClient.patch<Task>(`${this.baseUrl}/tasks/${taskId}`, body).pipe(
       tap(() => {
-        this.loadTasks();
+        this.fetchTasks();
       }),
     );
   }
   deleteTaskById(taskId: string) {
-    return this._HttpClient.delete(`${this.baseUrl}/tasks/${taskId}`).pipe(
-      tap(() => {
-        this.loadTasks();
-      }),
-    );
+    return this._HttpClient.delete(`${this.baseUrl}/tasks/${taskId}`);
   }
 }

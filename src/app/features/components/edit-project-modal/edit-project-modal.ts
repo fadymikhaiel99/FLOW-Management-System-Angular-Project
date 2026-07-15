@@ -23,9 +23,6 @@ export class EditProjectModal implements OnInit {
       title: this.project.title,
       description: this.project.description,
     });
-    console.log('fady');
-    console.log(this.project);
-    console.log(this.projectForm.value);
   }
   onSubmit() {
     if (this.projectForm.invalid) return;
@@ -36,7 +33,6 @@ export class EditProjectModal implements OnInit {
     this._ProjectsService.editProject(updatedProject).subscribe({
       next: (res) => {
         this.projectUpdated.emit();
-        console.log(res);
       },
     });
   }

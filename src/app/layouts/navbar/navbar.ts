@@ -18,7 +18,6 @@ export class Navbar implements OnInit {
     this._AuthenticationService.isLoggedIn.subscribe({
       next: (value) => {
         this.isLoggedIn = value;
-        console.log('Login Status:', value);
       },
     });
   }

@@ -1,4 +1,4 @@
-import { Component, Input, Output } from '@angular/core';
+import { Component, Output } from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -16,7 +16,6 @@ import { EventEmitter } from '@angular/core';
   styleUrl: './add-project-modal.css',
 })
 export class AddProjectModal {
-  @Output() projectAdded = new EventEmitter();
   @Output() closeModal = new EventEmitter();
   onCloseModal() {
     this.closeModal.emit();
@@ -37,9 +36,7 @@ export class AddProjectModal {
     };
     this._ProjectsService.addProject(newProject).subscribe({
       next: (res) => {
-        this.projectAdded.emit();
         this.closeModal.emit();
-        console.log(res);
       },
     });
   }

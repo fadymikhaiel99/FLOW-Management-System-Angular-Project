@@ -37,3 +37,10 @@ export interface ProjectCard extends Project {
   progress: number;
 }
 export type CreateProject = Omit<Project, 'id'>;
+export interface RecentPeojectCards {
+  id: string;
+  title: string;
+  progress: number;
+  totalTasks: number;
+  completedTasks: number;
+}

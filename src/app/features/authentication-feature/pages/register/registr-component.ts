@@ -8,7 +8,6 @@ import {
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthenticationService } from '../../../../core/services/authentication-service';
-import { minLength } from '@angular/forms/signals';
 
 @Component({
   selector: 'app-registr-component',
@@ -52,7 +51,6 @@ export class RegistrComponent {
       console.log(this.registerationForm);
       this._AuthenticationService.registerAPI(this.registerationForm.value).subscribe({
         next: (res) => {
-          console.log(res);
           if (res.message === 'success') {
             this._Router.navigate(['/login']);
           }

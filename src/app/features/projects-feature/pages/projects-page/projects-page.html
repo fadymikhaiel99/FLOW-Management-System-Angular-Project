@@ -12,8 +12,8 @@
 <section id="projects-board" class="py-4">
   <div class="container">
     <div class="d-flex justify-content-center">
-      <div class="row g-3">
-        <div class="projects-body d-flex flex-column position-relative">
+      <div class="row g-3 w-100">
+        <div class="projects-body d-flex flex-column position-relative w-100">
           <div
             class="add-project-btn mb-2 d-flex justify-content-center position-sticky top-0 pt-3 z-3"
           >
@@ -28,11 +28,9 @@
 
           @if (projectsWithStats$ | async; as projects) {
             @if (projects.length > 0) {
-              <div
-                class="card-holder min-vh-100 border p-1 rounded-3 w-100 d-flex justify-content-start flex-wrap"
-              >
+              <div class="card-holder border p-1 rounded-3 d-flex justify-content-start flex-wrap">
                 @for (project of projects; track project.id) {
-                  <div class="col-xl-4 col-lg-6 col-md-12 p-3">
+                  <div class="col-xl-4 col-lg-6 col-md-12 p-3 flex-grow-1">
                     <div class="card shadow-sm rounded-4">
                       <div class="card-body">
                         <div class="card-title d-flex justify-content-between align-items-center">
@@ -112,8 +110,7 @@
   </div>
 </section>
 @if (isAddProjectModalOpen) {
-  <app-add-project-modal (projectAdded)="loadProjectsCards()" (closeModal)="closeAddProjectModal()">
-  </app-add-project-modal>
+  <app-add-project-modal (closeModal)="closeAddProjectModal()"> </app-add-project-modal>
 }
 @if (isEditProjectModalOpen) {
   <app-edit-project-modal

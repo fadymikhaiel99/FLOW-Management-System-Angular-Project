@@ -30,11 +30,9 @@ export class AddTaskModal {
       ...this.addTaskForm.value,
       projectId: this.projectId,
     };
-    console.log(task);
     this._TasksService.addTask(task as Task).subscribe({
       next: (res) => {
         this.taskAdded.emit();
-        console.log(res);
       },
     });
   }

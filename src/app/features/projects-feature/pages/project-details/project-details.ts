@@ -61,19 +61,11 @@ export class ProjectDetails implements OnInit {
   }
   updateTaskStatus(task: Task, event: Event): void {
     const newStatus = (event.target as HTMLSelectElement).value;
-    this._TasksService.PatchTaskStatus(task.id, { status: newStatus }).subscribe({
-      next: () => {},
-    });
+    this._TasksService.PatchTaskStatus(task.id, { status: newStatus }).subscribe();
   }
   updateTaskPriority(task: Task, event: Event): void {
     const newPriority = (event.target as HTMLSelectElement).value;
-    this._TasksService.patchTaskPriority(task.id, { priority: newPriority }).subscribe({
-      next: (res) => {
-        console.log(res);
-      },
-    });
-    console.log(newPriority);
-    console.log(task.id);
+    this._TasksService.patchTaskPriority(task.id, { priority: newPriority }).subscribe();
   }
   deleteTask(taskId: string): void {
     const isConfirmed = confirm('Are you sure you want to delete this task?');
@@ -81,7 +73,6 @@ export class ProjectDetails implements OnInit {
     if (!isConfirmed) {
       return;
     }
-    console.log(taskId);
     this._TasksService.deleteTaskById(taskId).subscribe();
   }
 }
