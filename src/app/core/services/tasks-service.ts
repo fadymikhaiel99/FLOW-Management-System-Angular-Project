@@ -22,6 +22,7 @@ export class TasksService {
     return this._HttpClient.get<Task[]>(`${this.baseUrl}/tasks/`);
   }
   getTasksByProjectId(projectId: string): Observable<Task[]> {
+    console.log(projectId);
     return this._HttpClient.get<Task[]>(`${this.baseUrl}/tasks?projectId=${projectId}`);
   }
   addTask(task: Task): Observable<Task> {
@@ -46,6 +47,7 @@ export class TasksService {
     );
   }
   deleteTaskById(taskId: string) {
+    console.log(`task id is :${taskId}`);
     return this._HttpClient.delete(`${this.baseUrl}/tasks/${taskId}`);
   }
 }

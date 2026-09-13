@@ -7,10 +7,8 @@ import { RegistrComponent } from './features/authentication-feature/pages/regist
 import { ProjectsPage } from './features/projects-feature/pages/projects-page/projects-page';
 import { DashboardPage } from './features/dashboard-feature/pages/dashboard-page/dashboard-page';
 import { TasksPage } from './features/tasks-feature/pages/tasks-page/tasks-page';
-import { HomeComponent } from './features/components/home-component/home-component';
 import { authenticationGuard } from './core/guards/Authentication/authentication-guard';
 import { guestGuard } from './core/guards/Authentication/guest-guard';
-import { TodayTasksComponent } from './features/today-feature/today-tasks';
 import { ProjectDetails } from './features/projects-feature/pages/project-details/project-details';
 
 export const routes: Routes = [
@@ -38,8 +36,6 @@ export const routes: Routes = [
       { path: 'project/:id', component: ProjectDetails },
 
       { path: 'tasks', component: TasksPage },
-      { path: 'home', component: HomeComponent },
-      { path: 'today', component: TodayTasksComponent },
     ],
   },
   { path: '**', component: NotFound },
