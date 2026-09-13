@@ -1,0 +1,21 @@
+<div class="modal-overlay">
+  <div class="modal-card">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h3 class="mb-0">{{ title }}</h3>
+      <button class="btn btn-light" (click)="onCancel()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <p class="mb-4">{{ message }}</p>
+
+    <div class="m-3 d-flex justify-content-center gap-3">
+      <button type="button" class="btn btn-light border" (click)="onCancel()">
+        {{ cancelLabel }}
+      </button>
+      <button type="button" class="btn btn-danger shadow" (click)="onConfirm()">
+        {{ confirmLabel }}
+      </button>
+    </div>
+  </div>
+</div>

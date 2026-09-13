@@ -11,6 +11,9 @@
 
 <section id="projects-board" class="py-4">
   <div class="container">
+    @if (deleteError()) {
+      <div class="alert alert-danger" role="alert">{{ deleteError() }}</div>
+    }
     <div class="d-flex justify-content-center">
       <div class="row g-3 w-100">
         <div class="projects-body d-flex flex-column position-relative w-100">
@@ -75,7 +78,7 @@
                         <div class="proj-details-btn d-flex justify-content-center gap-3">
                           <button
                             class="btn btn-danger mt-4 border-1 fw-bolder"
-                            (click)="deleteProject(project.id)"
+                            (click)="requestDeleteProject(project.id)"
                           >
                             <i class="fa-solid fa-trash-can"></i>
                           </button>
@@ -118,4 +121,13 @@
     (projectUpdated)="closeEditProjectModal()"
     (discardEditing)="closeEditProjectModal()"
   ></app-edit-project-modal>
+}
+@if (projectPendingDeleteId) {
+  <app-confirm-modal
+    title="Delete Project"
+    message="Are you sure you want to delete this project? All of its tasks will be deleted too. This cannot be undone."
+    confirmLabel="Delete Project"
+    (confirmed)="confirmDeleteProject()"
+    (cancelled)="cancelDeleteProject()"
+  ></app-confirm-modal>
 }

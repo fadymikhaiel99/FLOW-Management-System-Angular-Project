@@ -37,10 +37,19 @@
         <label class="form-label ps-1 fw-bold">Due Date</label>
         <input type="date" class="form-control" formControlName="dueDate" />
       </div>
+      @if (serverError()) {
+        <div class="alert alert-danger mx-3 py-2 text-center" role="alert">
+          {{ serverError() }}
+        </div>
+      }
       <div class="m-3 d-flex justify-content-center gap-3">
         <button type="button" class="btn btn-danger shadow" (click)="onClose()">Discard</button>
-        <button type="submit" class="btn btn-primary shadow" [disabled]="addTaskForm.invalid">
-          Add task
+        <button type="submit" class="btn btn-primary shadow" [disabled]="isSubmitting()">
+          @if (isSubmitting()) {
+            Adding...
+          } @else {
+            Add task
+          }
         </button>
       </div>
     </form>

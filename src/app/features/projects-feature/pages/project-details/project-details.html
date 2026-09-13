@@ -75,7 +75,7 @@
                           class="rounded-circle"
                         />
 
-                        <span class="fw-semibold"> {{ project.ownerId }} </span>
+                        <span class="fw-semibold"> {{ ownerUsername }} </span>
                       </div>
                     </div>
                   </div>
@@ -183,6 +183,12 @@
             <h2 class="fw-bold mb-0">Tasks</h2>
           </div>
 
+          @if (taskActionError()) {
+            <div class="alert alert-danger py-2" role="alert">
+              {{ taskActionError() }}
+            </div>
+          }
+
           <!-- Task -->
 
           @if (tasks.length === 0) {
@@ -236,7 +242,7 @@
                   </div>
 
                   <div class="col-auto">
-                    <button class="btn btn-danger m-3 w-auto" (click)="deleteTask(task.id)">
+                    <button class="btn btn-danger m-3 w-auto" (click)="requestDeleteTask(task.id)">
                       <i class="fa-solid fa-trash-can me-2"></i>Delete
                     </button>
                   </div>
@@ -272,5 +278,14 @@
       (taskAdded)="onTaskAdded()"
     >
     </app-add-task-modal>
+  }
+  @if (taskPendingDeleteId) {
+    <app-confirm-modal
+      title="Delete Task"
+      message="Are you sure you want to delete this task? This cannot be undone."
+      confirmLabel="Delete Task"
+      (confirmed)="confirmDeleteTask()"
+      (cancelled)="cancelDeleteTask()"
+    ></app-confirm-modal>
   }
 </main>

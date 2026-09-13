@@ -34,7 +34,6 @@
           </div>
           <div class="input-group mt-3">
             <input
-              (focus)="isPasswordFocus = true"
               formControlName="password"
               class="form-control"
               type="password"
@@ -48,18 +47,24 @@
               this.loginForm.get('password')?.errors?.['required'] &&
               this.loginForm.get('password')?.touched
             ) {
-              <p>* Password is Reauired</p>
-            } @else if (this.loginForm.get('password')?.errors?.['pattern'] && isPasswordFocus) {
-              <p>
-                * Password must be at least 8 characters and include uppercase, lowercase, number,
-                and special character.
-              </p>
+              <p>* Password is required</p>
             }
           </div>
+          @if (serverError()) {
+            <div class="alert alert-danger w-75 text-center py-2 mt-2" role="alert">
+              {{ serverError() }}
+            </div>
+          }
         </div>
       </div>
       <div class="login-btn d-flex flex-column justify-content-around align-items-center">
-        <button class="btn btn-primary mt-4 w-50 fw-bold rounded-5">Login</button>
+        <button [disabled]="isSubmitting()" class="btn btn-primary mt-4 w-50 fw-bold rounded-5">
+          @if (isSubmitting()) {
+            Logging in...
+          } @else {
+            Login
+          }
+        </button>
         <a class="text-decoration-none mt-4" href="#">Forget Password?</a>
         <button
           routerLink="/register"

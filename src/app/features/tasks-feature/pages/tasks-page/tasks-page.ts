@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { TasksService } from '../../../../core/services/tasks-service';
 import { map } from 'rxjs';
 import { Task } from '../../../../core/modals/projects-interface';
@@ -10,8 +10,17 @@ import { AsyncPipe } from '@angular/common';
   templateUrl: './tasks-page.html',
   styleUrl: './tasks-page.css',
 })
-export class TasksPage {
+export class TasksPage implements OnInit {
   private _TasksService = inject(TasksService);
+
+  ngOnInit(): void {
+    // Previously this page only read the tasks$ stream, relying on another
+    // page (Projects) having already populated it. Navigating here directly
+    // -- a deep link, a refresh, or just visiting /tasks first -- rendered
+    // nothing. Fetch our own data on init instead.
+    this._TasksService.fetchTasks();
+  }
+
   tasksByStatus$ = this._TasksService.tasks$.pipe(
     map((tasks) => {
       return tasks.reduce(

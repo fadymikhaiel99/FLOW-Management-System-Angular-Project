@@ -1,17 +1,16 @@
 <div class="sidebar d-flex flex-column flex-shrink-0 p-3 vh-100 top-0 position-sticky">
   <div>
-    <a
-      routerLink="/dashboard"
+    <span
       class="d-flex align-items-center mb-3 mb-md-0 me-md-auto justify-content-center text-decoration-none"
     >
       .
       <i class="fa-solid fa-chart-simple"></i>
       <h1 class="fw-bold">Flow</h1>
-    </a>
+    </span>
   </div>
 
   <hr />
-  @if (isLoggedIn) {
+  @if (isLoggedIn()) {
     <ul class="nav nav-pills flex-column mb-auto fw-bold">
       <li>
         <i routerLink="/dashboard" class="nav-link fa-solid fa-chart-pie"></i>
@@ -40,22 +39,6 @@
       </ul>
     </div>
   } @else {
-    <div class="mb-4">
-      <ul class="nav nav-pills flex-column mb-auto fw-bold">
-        <li class="nav-item">
-          <i routerLink="/home" class="nav-link fa-regular fa-house"></i>
-          <a routerLink="/home" class="nav-link"> Home </a>
-        </li>
-        <li>
-          <i routerLink="/tasks" class="nav-link fa-solid fa-list-check"></i>
-          <a routerLink="/tasks" class="nav-link">Tasks </a>
-        </li>
-        <li>
-          <i routerLink="/today" class="nav-link fa-regular fa-clipboard"></i>
-          <a routerLink="/today" class="nav-link"> Today </a>
-        </li>
-      </ul>
-    </div>
     <div class="mb-4">
       <ul class="nav nav-pills flex-column mb-auto fw-bold">
         <li class="nav-item">

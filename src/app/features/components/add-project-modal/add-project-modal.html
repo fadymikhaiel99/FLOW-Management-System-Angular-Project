@@ -18,12 +18,22 @@
         <input type="text" formControlName="description" class="form-control" />
       </div>
 
+      @if (serverError()) {
+        <div class="alert alert-danger mx-3 py-2 text-center" role="alert">
+          {{ serverError() }}
+        </div>
+      }
+
       <div class="m-3 d-flex justify-content-center gap-3">
         <button type="button" class="btn btn-danger shadow" (click)="onCloseModal()">
           Discard
         </button>
-        <button type="submit" class="btn btn-primary shadow" [disabled]="addProjectModal.invalid">
-          Add Project
+        <button type="submit" class="btn btn-primary shadow" [disabled]="isSubmitting()">
+          @if (isSubmitting()) {
+            Adding...
+          } @else {
+            Add Project
+          }
         </button>
       </div>
     </form>

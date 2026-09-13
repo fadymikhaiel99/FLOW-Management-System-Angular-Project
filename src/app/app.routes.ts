@@ -11,6 +11,11 @@ import { authenticationGuard } from './core/guards/Authentication/authentication
 import { guestGuard } from './core/guards/Authentication/guest-guard';
 import { ProjectDetails } from './features/projects-feature/pages/project-details/project-details';
 
+// Note: Home and Today were removed from routing/nav for now -- both were
+// still unfinished Angular CLI placeholders. The components themselves
+// (features/components/home-component, features/today-feature) are kept
+// on disk, unused, in case they're picked back up for a real design pass.
+
 export const routes: Routes = [
   {
     path: '',
@@ -24,17 +29,12 @@ export const routes: Routes = [
   {
     path: '',
     component: MainLayout,
-
+    canActivate: [authenticationGuard],
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
-      { path: 'dashboard', canActivate: [authenticationGuard], component: DashboardPage },
-      {
-        path: 'projects',
-        canActivate: [authenticationGuard],
-        component: ProjectsPage,
-      },
+      { path: 'dashboard', component: DashboardPage },
+      { path: 'projects', component: ProjectsPage },
       { path: 'project/:id', component: ProjectDetails },
-
       { path: 'tasks', component: TasksPage },
     ],
   },

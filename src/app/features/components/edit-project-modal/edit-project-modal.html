@@ -18,15 +18,20 @@
         <input type="text" formControlName="description" class="form-control" />
       </div>
 
+      @if (serverError()) {
+        <div class="alert alert-danger mx-3 py-2 text-center" role="alert">
+          {{ serverError() }}
+        </div>
+      }
+
       <div class="m-3 d-flex justify-content-center gap-3">
         <button type="button" class="btn btn-danger shadow" (click)="onDiscard()">Discard</button>
-        <button
-          type="submit"
-          class="btn btn-primary shadow"
-          (click)="onSubmit()"
-          [disabled]="!projectForm.dirty"
-        >
-          Save
+        <button type="submit" class="btn btn-primary shadow" [disabled]="isSubmitting() || !projectForm.dirty">
+          @if (isSubmitting()) {
+            Saving...
+          } @else {
+            Save
+          }
         </button>
       </div>
     </form>

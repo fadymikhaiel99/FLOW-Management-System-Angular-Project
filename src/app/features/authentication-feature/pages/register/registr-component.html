@@ -12,30 +12,30 @@
         <div class="container d-flex flex-column align-items-center">
           <div class="input-group mt-1">
             <input
-              formControlName="name"
+              formControlName="username"
               class="form-control"
               type="text"
-              placeholder="Enter your full name"
+              placeholder="Choose a username"
             />
           </div>
           <div
             class="name-alerts text-danger fw-bold d-flex justify-content-center align-items-center mt-2 w-75"
           >
             @if (
-              this.registerationForm.get('name')?.errors?.['minlength'] &&
-              this.registerationForm.get('name')?.touched
+              this.registerationForm.get('username')?.errors?.['minlength'] &&
+              this.registerationForm.get('username')?.touched
             ) {
-              <p>* Minimum Name length is 8 letters.</p>
+              <p>* Minimum username length is 3 letters.</p>
             } @else if (
-              this.registerationForm.get('name')?.errors?.['maxlength'] &&
-              this.registerationForm.get('name')?.touched
+              this.registerationForm.get('username')?.errors?.['maxlength'] &&
+              this.registerationForm.get('username')?.touched
             ) {
-              <p>* You have exceeded the allowed name length; you can remove the last one.</p>
+              <p>* You have exceeded the allowed username length.</p>
             } @else if (
-              this.registerationForm.get('name')?.errors?.['required'] &&
-              this.registerationForm.get('name')?.touched
+              this.registerationForm.get('username')?.errors?.['required'] &&
+              this.registerationForm.get('username')?.touched
             ) {
-              <p>* Name is Reauired</p>
+              <p>* Username is required</p>
             }
           </div>
           <div class="input-group mt-1">
@@ -105,35 +105,20 @@
               <p>* Password is Not Match.</p>
             }
           </div>
-          <div class="input-group mt-1">
-            <input
-              (focus)="isPhoneValid = true"
-              formControlName="phone"
-              class="form-control"
-              type="text"
-              placeholder="Enter your phone number"
-            />
-          </div>
-          <div
-            class="phone-alert text-danger fw-bold d-flex justify-content-center align-items-center mt-2 w-75"
-          >
-            @if (
-              this.registerationForm.get('phone')?.errors?.['required'] &&
-              this.registerationForm.get('phone')?.touched
-            ) {
-              <p>* Phone number is required</p>
-            } @else if (this.registerationForm.get('phone')?.errors?.['pattern'] && isPhoneValid) {
-              <p>* Enter a Valid Egyptian phone number</p>
-            }
-          </div>
+          @if (serverError()) {
+            <div class="alert alert-danger w-75 text-center py-2 mt-2" role="alert">
+              {{ serverError() }}
+            </div>
+          }
         </div>
       </div>
       <div class="login-btn d-flex flex-column justify-content-around align-items-center">
-        <button
-          [disabled]="this.registerationForm.invalid"
-          class="btn btn-primary mt-4 w-50 fw-bold rounded-5"
-        >
-          Submit
+        <button [disabled]="isSubmitting()" class="btn btn-primary mt-4 w-50 fw-bold rounded-5">
+          @if (isSubmitting()) {
+            Creating account...
+          } @else {
+            Submit
+          }
         </button>
 
         <button
